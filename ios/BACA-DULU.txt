@@ -1,0 +1,40 @@
+APLIKASI IPHONE (.IPA), TIDAK WAJIB
+
+Cara paling gampang main di iPhone tetap lewat link di Safari
+(Share > Add to Home Screen). Bagian ini hanya kalau kamu mau aplikasi .ipa.
+
+
+A. MEMBUAT FILENYA (gratis untuk repo publik, tidak perlu Mac)
+
+1. Buka tab Actions di repo ini > "Buat aplikasi iPhone" > Run workflow.
+   Tunggu beberapa menit sampai tandanya hijau.
+2. Klik hasil yang hijau, turun ke bagian Artifacts, unduh CrumbClash-ipa.
+   Ekstrak. Di dalamnya ada CrumbClash.ipa
+
+Game-nya diambil dari index.html di halaman depan repo, jadi tidak ada
+file game kedua yang harus diperbarui.
+
+Kalau tab Actions kosong, berarti folder .github tidak ikut terunggah:
+Add file > Create new file, ketik nama  .github/workflows/ipa.yml
+lalu tempel isi file ipa.yml dari ZIP.
+
+
+B. MEMASANG KE IPHONE (perlu komputer Windows atau Mac, kabel, dan Apple ID)
+
+1. Pasang Sideloadly dari sideloadly.io di komputer.
+2. Sambungkan iPhone dengan kabel, pilih Trust di iPhone.
+3. Seret CrumbClash.ipa ke Sideloadly, isi Apple ID, klik Start.
+4. Di iPhone: Settings > Privacy & Security > Developer Mode, nyalakan.
+   Lalu Settings > General > VPN & Device Management, percayai Apple ID-mu.
+
+
+BATASAN DARI APPLE
+- Dengan Apple ID gratis, aplikasinya mati setelah 7 hari dan harus dipasang
+  ulang dengan cara yang sama. Maksimal 3 aplikasi seperti ini di satu iPhone.
+- Supaya bisa dibagikan lewat TestFlight atau App Store, perlu akun
+  Apple Developer berbayar (99 dolar AS per tahun).
+
+CATATAN
+Proyek ini belum pernah dibangun atau dicoba di iPhone sungguhan, karena
+pembuatannya butuh komputer Mac. Kalau langkah A1 merah, kirim isi pesannya,
+nanti dibetulkan.

@@ -1,0 +1,37 @@
+name: Buat aplikasi iPhone
+# hanya jalan kalau ditekan sendiri: tab Actions > Buat aplikasi iPhone > Run workflow
+on:
+  workflow_dispatch:
+jobs:
+  ipa:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v6
+      - name: Ambil game dari index.html di halaman depan repo
+        run: mkdir -p Game && cp ../index.html Game/index.html
+      - name: Pasang XcodeGen
+        run: brew install xcodegen
+      - name: Susun proyek Xcode
+        run: xcodegen generate
+      - name: Bangun tanpa tanda tangan
+        run: |
+          set -o pipefail
+          xcodebuild -version
+          xcodebuild -project CrumbClash.xcodeproj -scheme CrumbClash -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build 2>&1 | tail -n 80
+      - name: Kemas jadi .ipa
+        run: |
+          mkdir -p hasil/Payload
+          cp -R build/Build/Products/Release-iphoneos/CrumbClash.app hasil/Payload/
+          test -f hasil/Payload/CrumbClash.app/Game/index.html
+          cd hasil && zip -qry CrumbClash.ipa Payload && ls -lh CrumbClash.ipa
+      - uses: actions/upload-artifact@v7
+        with:
+          name: CrumbClash-ipa
+          path: ios/hasil/CrumbClash.ipa
+          if-no-files-found: error
